@@ -11,10 +11,16 @@
             width: 100%;
             height: 100%;
             overflow: hidden;
+            background-color: #000000;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+        /* Hides the warning screen completely by default */
+        #app-frozen-view {
+            display: none;
+            width: 100%;
+            height: 100%;
             background: url('frozen-bg.jpg') no-repeat center center fixed;
             background-size: cover;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            background-color: #000000;
         }
         .click-blocker {
             position: fixed;
@@ -31,14 +37,20 @@
             var ua = navigator.userAgent || navigator.vendor || window.opera;
             var isInstagramApp = (ua.indexOf("Instagram") > -1);
             
-            if (!isInstagramApp) {
-                // CHANGE THIS LINK BELOW: Paste your real Fillout Form URL between the quotes
+            if (isInstagramApp) {
+                // ONLY show the warning image if the user is inside Instagram
+                document.getElementById("app-frozen-view").style.display = "block";
+            } else {
+                // Instantly forward bots and normal browsers to Fillout on a blank black screen
                 window.location.replace("https://forms.fillout.com/t/xpQhagYGZEus");
             }
         });
     </script>
 </head>
 <body>
-    <div class="click-blocker"></div>
+    <!-- The script manages whether this container ever becomes visible -->
+    <div id="app-frozen-view">
+        <div class="click-blocker"></div>
+    </div>
 </body>
 </html>
