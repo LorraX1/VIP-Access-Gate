@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Secure Access Portal</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: url('frozen-bg.jpg') no-repeat center center fixed;
+            background-size: cover;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #000000;
+        }
+        .click-blocker {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 9999;
+            cursor: default;
+        }
+    </style>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            var ua = navigator.userAgent || navigator.vendor || window.opera;
+            var isInstagramApp = (ua.indexOf("Instagram") > -1);
+            
+            if (!isInstagramApp) {
+                // CHANGE THIS LINK BELOW: Paste your real Fillout Form URL between the quotes
+                window.location.replace("https://forms.fillout.com/t/xpQhagYGZEus");
+            }
+        });
+    </script>
+</head>
+<body>
+    <div class="click-blocker"></div>
+</body>
+</html>
